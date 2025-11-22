@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة عيادة الأسنان المتكامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c7fb8;
+            --primary-dark: #1e5a87;
+            --secondary: #7fcdbb;
+            --accent: #edf8b1;
+            --light: #f7f7f7;
+            --dark: #253237;
+            --danger: #e74c3c;
+            --danger-dark: #c0392b;
+            --success: #2ecc71;
+            --success-dark: #27ae60;
+            --warning: #f39c12;
+            --info: #17a2b8;
+            --gray: #95a5a6;
+            --gray-light: #ecf0f1;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px 0;
+            box-shadow: var(--box-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 0;
+            transition: var(--transition);
+            font-weight: 500;
+            border-right: 4px solid transparent;
+        }
+        
+        .sidebar-menu li a:hover, .sidebar-menu li a.active {
+            background: var(--gray-light);
+            color: var(--primary);
+            border-right: 4px solid var(--primary);
+        }
+        
+        .sidebar-menu li a i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            min-height: 600px;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .page-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), var(--success-dark));
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #e67e22);
+            color: white;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, var(--info), #138496);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44, 127, 184, 0.2);
+            outline: none;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        table th, table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        table th {
+            background: var(--gray-light);
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .badge {
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .stat-card p {
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 25px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .card-header h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .image-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .image-info {
+            padding: 15px;
+            background: white;
+        }
+        
+        .image-actions {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .image-card:hover .image-actions {
+            opacity: 1;
+        }
+        
+        .image-actions button {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .image-actions button:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+        
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            animation: zoomIn 0.3s ease forwards;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes zoomIn {
+            to { transform: scale(1); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #dee2e6;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .appointment-item, .patient-item {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+            border-right: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+        
+        .appointment-item:hover, .patient-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-light);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tooth-chart {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .tooth {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tooth:hover {
+            background: var(--gray-light);
+        }
+        
+        .tooth.selected {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .treatment-item {
+            padding: 15px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .payment-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-item {
+            background: var(--gray-light);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .payment-item h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .payment-item p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .currency-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .currency-btn {
+            padding: 8px 15px;
+            border: 1px solid var(--primary);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .currency-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .income-display {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .income-currency {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .month-income-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .tooth-chart {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h1>نظام إدارة عيادة الأسنان المتكامل</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                        <li><a href="#" class="nav-link" data-page="appointments"><i class="fas fa-calendar-check"></i> المواعيد</a></li>
+                        <li><a href="#" class="nav-link" data-page="patients"><i class="fas fa-user-injured"></i> المرضى</a></li>
+                        <li><a href="#" class="nav-link" data-page="payments"><i class="fas fa-money-bill-wave"></i> المدفوعات</a></li>
+                        <li><a href="#" class="nav-link" data-page="gallery"><i class="fas fa-images"></i> معرض الصور</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <aside class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="sidebar-link active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="appointments"><i class="fas fa-calendar-check"></i> إدارة المواعيد</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="patients"><i class="fas fa-user-injured"></i> إدارة المرضى</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="payments"><i class="fas fa-money-bill-wave"></i> المدفوعات والحسابات</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="gallery"><i class="fas fa-images"></i> معرض الصور</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="reports"><i class="fas fa-chart-bar"></i> التقارير</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="settings"><i class="fas fa-cogs"></i> الإعدادات</a></li>
+                </ul>
+            </aside>
+
+            <main class="content">
+                <!-- لوحة التحكم -->
+                <section id="dashboard" class="page active">
+                    <div class="page-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h2>
+                        <div class="current-date">اليوم: <span id="current-date"></span></div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3 id="today-appointments">0</h3>
+                            <p>مواعيد اليوم</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-user-injured"></i>
+                            <h3 id="total-patients">0</h3>
+                            <p>إجمالي المرضى</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div id="month-income">
+                                <div class="income-display">
+                                    <div class="month-income-amount">0 ل.س</div>
+                                    <div class="income-currency">0 $</div>
+                                </div>
+                            </div>
+                            <p>دخل الشهر</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-images"></i>
+                            <h3 id="total-images">0</h3>
+                            <p>الصور المحفوظة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-day"></i> مواعيد اليوم</h3>
+                            <button class="btn btn-outline" id="view-all-appointments">عرض الكل</button>
+                        </div>
+                        <div id="today-appointments-list">
+                            <!-- سيتم ملؤها بالبيانات -->
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bell"></i> الإشعارات</h3>
+                        </div>
+                        <div id="notifications-list">
+                            <!-- سيتم ملؤها بالبيانات -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- إدارة المواعيد -->
+                <section id="appointments" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-calendar-check"></i> إدارة المواعيد</h2>
+                        <button class="btn btn-primary" id="add-appointment-btn"><i class="fas fa-plus"></i> إضافة موعد جديد</button>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>تصفية حسب:</label>
+                            <select id="appointment-filter" class="form-control">
+                                <option value="all">جميع المواعيد</option>
+                                <option value="today">مواعيد اليوم</option>
+                                <option value="upcoming">القادمة</option>
+                                <option value="past">السابقة</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>تاريخ محدد:</label>
+                            <input type="date" id="appointment-date-filter" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div id="appointments-list">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </div>
+                </section>
+
+                <!-- إدارة المرضى -->
+                <section id="patients" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-user-injured"></i> إدارة المرضى</h2>
+                        <button class="btn btn-primary" id="add-patient-btn"><i class="fas fa-plus"></i> إضافة مريض جديد</button>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="patient-search" class="form-control" placeholder="ابحث عن مريض بالاسم أو الهاتف...">
+                    </div>
+                    
+                    <div id="patients-list">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </div>
+                </section>
+
+                <!-- المدفوعات والحسابات -->
+                <section id="payments" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-money-bill-wave"></i> المدفوعات والحسابات</h2>
+                        <div>
+                            <button class="btn btn-warning" id="view-remaining-amounts-btn"><i class="fas fa-clock"></i> عرض المبالغ المتبقية</button>
+                            <button class="btn btn-primary" id="add-payment-btn"><i class="fas fa-plus"></i> إضافة دفعة</button>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-summary">
+                        <div class="payment-item">
+                            <h4>إجمالي المدخول</h4>
+                            <p id="total-income">0</p>
+                        </div>
+                        <div class="payment-item">
+                            <h4>المبالغ المستلمة</h4>
+                            <p id="total-received">0</p>
+                        </div>
+                        <div class="payment-item">
+                            <h4>المبالغ المتبقية</h4>
+                            <p id="total-remaining">0</p>
+                        </div>
+                        <div class="payment-item">
+                            <h4>عدد المعاملات</h4>
+                            <p id="total-transactions">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> سجل المدفوعات</h3>
+                        </div>
+                        <div id="payments-list">
+                            <!-- سيتم ملؤها بالبيانات -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- معرض الصور -->
+                <section id="gallery" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-images"></i> معرض الصور</h2>
+                        <div>
+                            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                            <button class="btn btn-primary" id="upload-image-btn"><i class="fas fa-upload"></i> رفع صورة جديدة</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>المريض:</label>
+                            <select id="patient-filter" class="form-control">
+                                <option value="all">جميع المرضى</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>بحث:</label>
+                            <input type="text" id="image-search" class="form-control" placeholder="ابحث في الصور...">
+                        </div>
+                    </div>
+                    
+                    <div id="gallery-content">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </div>
+                </section>
+
+                <!-- التقارير -->
+                <section id="reports" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</h2>
+                    </div>
+                    <div id="reports-content">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </div>
+                </section>
+
+                <!-- الإعدادات -->
+                <section id="settings" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-cogs"></i> الإعدادات</h2>
+                    </div>
+                    <div id="settings-content">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة موعد -->
+    <div id="appointment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="appointment-modal-title"><i class="fas fa-calendar-plus"></i> إضافة موعد جديد</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="appointment-form">
+                <div class="form-group">
+                    <label for="patient-select">المريض</label>
+                    <select id="patient-select" class="form-control" required>
+                        <option value="">اختر المريض</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-date">تاريخ الموعد</label>
+                    <input type="date" id="appointment-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-time">وقت الموعد</label>
+                    <input type="time" id="appointment-time" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-type">نوع الموعد</label>
+                    <select id="appointment-type" class="form-control" required>
+                        <option value="كشف">كشف</option>
+                        <option value="علاج">علاج</option>
+                        <option value="تنظيف">تنظيف</option>
+                        <option value="تركيبات">تركيبات</option>
+                        <option value="تقويم">تقويم</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-notes">ملاحظات</label>
+                    <textarea id="appointment-notes" class="form-control" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-outline close-modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ الموعد</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة مريض -->
+    <div id="patient-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="patient-modal-title"><i class="fas fa-user-plus"></i> إضافة مريض جديد</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="patient-form">
+                <div class="form-group">
+                    <label for="patient-name">اسم المريض</label>
+                    <input type="text" id="patient-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="patient-phone">رقم الهاتف</label>
+                    <input type="tel" id="patient-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="patient-age">العمر</label>
+                    <input type="number" id="patient-age" class="form-control" min="1" max="120">
+                </div>
+                <div class="form-group">
+                    <label for="patient-gender">الجنس</label>
+                    <select id="patient-gender" class="form-control">
+                        <option value="">اختر الجنس</option>
+                        <option value="ذكر">ذكر</option>
+                        <option value="أنثى">أنثى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="patient-address">العنوان</label>
+                    <textarea id="patient-address" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="patient-notes">ملاحظات عامة</label>
+                    <textarea id="patient-notes" class="form-control" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-outline close-modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ المريض</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نموذج ملف المريض -->
+    <div id="patient-profile-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="patient-profile-modal-title"><i class="fas fa-user"></i> ملف المريض</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="patient-profile-content">
+                <!-- سيتم ملؤها بالبيانات -->
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة دفعة -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="payment-modal-title"><i class="fas fa-money-bill-wave"></i> إضافة دفعة</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="payment-patient-select">المريض</label>
+                    <select id="payment-patient-select" class="form-control" required>
+                        <option value="">اختر المريض</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="payment-amount">المبلغ</label>
+                    <input type="number" id="payment-amount" class="form-control" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="payment-currency">العملة</label>
+                    <select id="payment-currency" class="form-control" required>
+                        <option value="SYP">ليرة سورية (ل.س)</option>
+                        <option value="USD">دولار أمريكي ($)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="payment-date">تاريخ الدفعة</label>
+                    <input type="date" id="payment-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment-method">طريقة الدفع</label>
+                    <select id="payment-method" class="form-control" required>
+                        <option value="نقدي">نقدي</option>
+                        <option value="تحويل">تحويل بنكي</option>
+                        <option value="بطاقة">بطاقة ائتمان</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="payment-notes">ملاحظات</label>
+                    <textarea id="payment-notes" class="form-control" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-outline close-modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ الدفعة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة علاج -->
+    <div id="treatment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="treatment-modal-title"><i class="fas fa-stethoscope"></i> إضافة علاج جديد</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="treatment-form">
+                <input type="hidden" id="treatment-patient-id">
+                <div class="form-group">
+                    <label for="treatment-type">نوع العلاج</label>
+                    <select id="treatment-type" class="form-control" required>
+                        <option value="">اختر نوع العلاج</option>
+                        <option value="تنظيف">تنظيف</option>
+                        <option value="حشوة تجميلية">حشوة تجميلية</option>
+                        <option value="حشوة عادية">حشوة عادية</option>
+                        <option value="علاج عصب">علاج عصب</option>
+                        <option value="تركيبة">تركيبة</option>
+                        <option value="تقويم">تقويم</option>
+                        <option value="قلع">قلع</option>
+                        <option value="تبييض">تبييض</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="treatment-tooth">السن المعالج (اختياري)</label>
+                    <input type="text" id="treatment-tooth" class="form-control" placeholder="مثال: الطاحونة اليسرى السفلية">
+                </div>
+                <div class="form-group">
+                    <label for="treatment-date">تاريخ العلاج</label>
+                    <input type="date" id="treatment-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="treatment-cost">التكلفة (اختياري)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="treatment-cost" class="form-control" placeholder="المبلغ" min="0" step="0.01">
+                        <select id="treatment-cost-currency" class="form-control" style="width: 120px;">
+                            <option value="SYP">ل.س</option>
+                            <option value="USD">$</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="treatment-notes">ملاحظات حول العلاج</label>
+                    <textarea id="treatment-notes" class="form-control" rows="3" placeholder="تفاصيل العلاج والإجراءات المتبعة..."></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-outline close-modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ العلاج</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة مبلغ متبقي -->
+    <div id="remaining-amount-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="remaining-amount-modal-title"><i class="fas fa-money-bill-wave"></i> إضافة مبلغ متبقي</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="remaining-amount-form">
+                <input type="hidden" id="remaining-amount-patient-id">
+                <div class="form-group">
+                    <label for="remaining-amount">المبلغ المتبقي</label>
+                    <input type="number" id="remaining-amount" class="form-control" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="remaining-amount-currency">العملة</label>
+                    <select id="remaining-amount-currency" class="form-control" required>
+                        <option value="SYP">ليرة سورية (ل.س)</option>
+                        <option value="USD">دولار أمريكي ($)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="remaining-amount-notes">ملاحظات</label>
+                    <textarea id="remaining-amount-notes" class="form-control" rows="3" placeholder="سبب المبلغ المتبقي..."></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-outline close-modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ المبلغ المتبقي</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نموذج عرض المبالغ المتبقية -->
+    <div id="remaining-amounts-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-clock"></i> سجل المبالغ المتبقية</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="remaining-amounts-list">
+                <!-- سيتم ملؤها بالبيانات -->
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج عرض الصورة -->
+    <div id="image-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 id="image-modal-title"><i class="fas fa-image"></i> عرض الصورة</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div style="text-align: center;">
+                <img id="modal-image" src="" alt="صورة المريض" style="max-width: 100%; max-height: 500px; border-radius: 8px;">
+            </div>
+            <div id="image-details" style="margin-top: 15px;">
+                <!-- سيتم ملؤها بالبيانات -->
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
+                <button type="button" class="btn btn-danger" id="delete-image-btn"><i class="fas fa-trash"></i> حذف الصورة</button>
+                <button type="button" class="btn btn-outline close-modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات التطبيق
+        let appointments = JSON.parse(localStorage.getItem('dentalAppointments')) || [];
+        let patients = JSON.parse(localStorage.getItem('dentalPatients')) || [];
+        let images = JSON.parse(localStorage.getItem('dentalImages')) || [];
+        let payments = JSON.parse(localStorage.getItem('dentalPayments')) || [];
+        let treatments = JSON.parse(localStorage.getItem('dentalTreatments')) || [];
+        let remainingAmounts = JSON.parse(localStorage.getItem('dentalRemainingAmounts')) || [];
+        let settings = JSON.parse(localStorage.getItem('dentalSettings')) || {
+            clinicName: "عيادة الأسنان",
+            clinicPhone: "+966500000000",
+            clinicAddress: "الرياض، المملكة العربية السعودية",
+            workingHours: "من الساعة 9:00 صباحاً إلى 5:00 مساءً\nمن السبت إلى الخميس",
+            exchangeRate: 4500
+        };
+        
+        let currentCurrency = 'SYP';
+        let currentPatientProfileId = null;
+        
+        // عناصر DOM
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link, .sidebar-link');
+        const modals = document.querySelectorAll('.modal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // عرض التاريخ الحالي
+            const currentDateElement = document.getElementById('current-date');
+            const now = new Date();
+            currentDateElement.textContent = now.toLocaleDateString('ar-EG', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // تحديث الإحصائيات
+            updateStats();
+            
+            // تحميل البيانات
+            loadAppointments();
+            loadPatients();
+            loadPayments();
+            loadGallery();
+            loadReports();
+            loadSettings();
+            
+            // إعداد معالجات الأحداث
+            setupEventListeners();
+        });
+        
+        // إعداد معالجات الأحداث
+        function setupEventListeners() {
+            // التنقل بين الصفحات
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // تحديث حالة التنشيط
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // إغلاق النماذج
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    modals.forEach(modal => modal.classList.remove('active'));
+                });
+            });
+            
+            // إضافة موعد جديد
+            document.getElementById('add-appointment-btn').addEventListener('click', function() {
+                document.getElementById('appointment-modal-title').innerHTML = '<i class="fas fa-calendar-plus"></i> إضافة موعد جديد';
+                document.getElementById('appointment-form').reset();
+                document.getElementById('appointment-form').setAttribute('data-edit-id', '');
+                populatePatientSelect();
+                document.getElementById('appointment-modal').classList.add('active');
+            });
+            
+            // إضافة مريض جديد
+            document.getElementById('add-patient-btn').addEventListener('click', function() {
+                document.getElementById('patient-modal-title').innerHTML = '<i class="fas fa-user-plus"></i> إضافة مريض جديد';
+                document.getElementById('patient-form').reset();
+                document.getElementById('patient-form').setAttribute('data-edit-id', '');
+                document.getElementById('patient-modal').classList.add('active');
+            });
+            
+            // إضافة دفعة جديدة
+            document.getElementById('add-payment-btn').addEventListener('click', function() {
+                document.getElementById('payment-modal-title').innerHTML = '<i class="fas fa-money-bill-wave"></i> إضافة دفعة';
+                document.getElementById('payment-form').reset();
+                document.getElementById('payment-form').setAttribute('data-edit-id', '');
+                populatePaymentPatientSelect();
+                document.getElementById('payment-modal').classList.add('active');
+            });
+            
+            // عرض المبالغ المتبقية
+            document.getElementById('view-remaining-amounts-btn').addEventListener('click', function() {
+                loadRemainingAmounts();
+                document.getElementById('remaining-amounts-modal').classList.add('active');
+            });
+            
+            // رفع صورة جديدة
+            document.getElementById('upload-image-btn').addEventListener('click', function() {
+                document.getElementById('image-upload').click();
+            });
+            
+            document.getElementById('image-upload').addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    uploadImage(e.target.files[0]);
+                }
+            });
+            
+            // تصفية المواعيد
+            document.getElementById('appointment-filter').addEventListener('change', loadAppointments);
+            document.getElementById('appointment-date-filter').addEventListener('change', loadAppointments);
+            
+            // بحث المرضى
+            document.getElementById('patient-search').addEventListener('input', loadPatients);
+            
+            // تصفية الصور
+            document.getElementById('patient-filter').addEventListener('change', loadGallery);
+            document.getElementById('image-search').addEventListener('input', loadGallery);
+            
+            // إضافة دفعة من ملف المريض
+            document.addEventListener('click', function(e) {
+                if (e.target && e.target.id === 'add-payment-from-profile') {
+                    const patientId = e.target.getAttribute('data-patient-id');
+                    document.getElementById('payment-patient-select').value = patientId;
+                    document.getElementById('payment-form').reset();
+                    document.getElementById('payment-modal').classList.add('active');
+                    document.getElementById('patient-profile-modal').classList.remove('active');
+                }
+            });
+            
+            // نموذج إضافة موعد
+            document.getElementById('appointment-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveAppointment();
+            });
+            
+            // نموذج إضافة مريض
+            document.getElementById('patient-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                savePatient();
+            });
+            
+            // نموذج إضافة دفعة
+            document.getElementById('payment-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                savePayment();
+            });
+            
+            // نموذج إضافة علاج
+            document.getElementById('treatment-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveTreatment();
+            });
+            
+            // نموذج إضافة مبلغ متبقي
+            document.getElementById('remaining-amount-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveRemainingAmount();
+            });
+            
+            // حذف الصورة
+            document.getElementById('delete-image-btn').addEventListener('click', deleteImage);
+            
+            // عرض جميع المواعيد
+            document.getElementById('view-all-appointments').addEventListener('click', function() {
+                showPage('appointments');
+                navLinks.forEach(l => l.classList.remove('active'));
+                document.querySelector('[data-page="appointments"]').classList.add('active');
+            });
+        }
+        
+        // عرض الصفحة المحددة
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // تحميل البيانات الخاصة بالصفحة
+            if (pageId === 'payments') {
+                loadPayments();
+            } else if (pageId === 'reports') {
+                loadReports();
+            }
+        }
+        
+        // تحديث الإحصائيات
+        function updateStats() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayApps = appointments.filter(app => app.date === today).length;
+            const monthStart = today.substring(0, 7) + '-01';
+            
+            // حساب إيرادات الشهر
+            const monthPayments = payments.filter(p => p.date >= monthStart);
+            let monthIncomeSYP = 0;
+            let monthIncomeUSD = 0;
+            
+            monthPayments.forEach(payment => {
+                if (payment.currency === 'SYP') {
+                    monthIncomeSYP += payment.amount;
+                } else {
+                    monthIncomeUSD += payment.amount;
+                }
+            });
+            
+            // تحديث عرض دخل الشهر - إزالة الرقم 0
+            const monthIncomeElement = document.getElementById('month-income');
+            monthIncomeElement.innerHTML = `
+                <div class="income-display">
+                    <div class="month-income-amount">${monthIncomeSYP.toLocaleString()} ل.س</div>
+                    <div class="income-currency">${monthIncomeUSD.toLocaleString()} $</div>
+                </div>
+            `;
+            
+            // حساب المبالغ المتبقية
+            let totalRemainingSYP = 0;
+            let totalRemainingUSD = 0;
+            
+            remainingAmounts.forEach(amount => {
+                if (amount.currency === 'SYP') {
+                    totalRemainingSYP += amount.amount;
+                } else {
+                    totalRemainingUSD += amount.amount;
+                }
+            });
+            
+            // حساب إجمالي المدفوعات
+            let totalIncomeSYP = 0;
+            let totalIncomeUSD = 0;
+            
+            payments.forEach(payment => {
+                if (payment.currency === 'SYP') {
+                    totalIncomeSYP += payment.amount;
+                } else {
+                    totalIncomeUSD += payment.amount;
+                }
+            });
+            
+            document.getElementById('today-appointments').textContent = todayApps;
+            document.getElementById('total-patients').textContent = patients.length;
+            document.getElementById('total-images').textContent = images.length;
+            
+            // تحديث إحصائيات المدفوعات
+            if (currentCurrency === 'SYP') {
+                document.getElementById('total-income').textContent = totalIncomeSYP.toLocaleString() + ' ل.س';
+                document.getElementById('total-received').textContent = totalIncomeSYP.toLocaleString() + ' ل.س';
+                document.getElementById('total-remaining').textContent = totalRemainingSYP.toLocaleString() + ' ل.س';
+            } else {
+                document.getElementById('total-income').textContent = totalIncomeUSD.toLocaleString() + ' $';
+                document.getElementById('total-received').textContent = totalIncomeUSD.toLocaleString() + ' $';
+                document.getElementById('total-remaining').textContent = totalRemainingUSD.toLocaleString() + ' $';
+            }
+            
+            document.getElementById('total-transactions').textContent = payments.length;
+            
+            // تحديث قائمة مواعيد اليوم
+            const todayAppointmentsList = document.getElementById('today-appointments-list');
+            todayAppointmentsList.innerHTML = '';
+            
+            const todayAppsList = appointments.filter(app => app.date === today);
+            if (todayAppsList.length === 0) {
+                todayAppointmentsList.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-times"></i><h3>لا توجد مواعيد</h3><p>لا توجد مواعيد مبرمجة لهذا اليوم</p></div>';
+            } else {
+                todayAppsList.forEach(app => {
+                    const patient = patients.find(p => p.id == app.patientId) || { name: 'مريض محذوف' };
+                    const appElement = document.createElement('div');
+                    appElement.className = 'appointment-item';
+                    appElement.innerHTML = `
+                        <div class="user-info">
+                            <div class="user-avatar">${patient.name.charAt(0)}</div>
+                            <div>
+                                <h4>${patient.name}</h4>
+                                <div style="color: #666; font-size: 0.9rem;">${app.time} - ${app.type}</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="badge ${getAppointmentStatusBadge(app.status)}">${getAppointmentStatusText(app.status)}</span>
+                            <div class="action-buttons">
+                                <button class="btn btn-success edit-appointment" data-id="${app.id}"><i class="fas fa-edit"></i> تعديل</button>
+                                <button class="btn btn-danger delete-appointment" data-id="${app.id}"><i class="fas fa-trash"></i> حذف</button>
+                            </div>
+                        </div>
+                    `;
+                    todayAppointmentsList.appendChild(appElement);
+                });
+            }
+            
+            // تحديث الإشعارات
+            const notificationsList = document.getElementById('notifications-list');
+            notificationsList.innerHTML = '';
+            
+            // إشعارات المواعيد القادمة
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            
+            const tomorrowApps = appointments.filter(app => app.date === tomorrowStr);
+            if (tomorrowApps.length > 0) {
+                const notification = document.createElement('div');
+                notification.style.padding = '15px';
+                notification.style.borderBottom = '1px solid #eee';
+                notification.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="background: #f39c12; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 500;">لديك ${tomorrowApps.length} موعد غداً</div>
+                            <div style="color: #666; font-size: 0.9rem;">تحقق من قائمة المواعيد</div>
+                        </div>
+                    </div>
+                `;
+                notificationsList.appendChild(notification);
+            }
+            
+            // إشعارات المرضى الجدد
+            const weekAgo = new Date();
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            
+            const newPatients = patients.filter(p => {
+                const patientDate = new Date(p.createdAt);
+                return patientDate > weekAgo;
+            });
+            
+            if (newPatients.length > 0) {
+                const notification = document.createElement('div');
+                notification.style.padding = '15px';
+                notification.style.borderBottom = '1px solid #eee';
+                notification.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="background: #27ae60; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 500;">${newPatients.length} مريض جديد هذا الأسبوع</div>
+                            <div style="color: #666; font-size: 0.9rem;">راجع قائمة المرضى</div>
+                        </div>
+                    </div>
+                `;
+                notificationsList.appendChild(notification);
+            }
+            
+            if (tomorrowApps.length === 0 && newPatients.length === 0) {
+                notificationsList.innerHTML = '<div class="empty-state"><i class="fas fa-bell-slash"></i><h3>لا توجد إشعارات</h3><p>لا توجد إشعارات جديدة لعرضها</p></div>';
+            }
+            
+            // إضافة معالجات الأحداث للأزرار
+            document.querySelectorAll('.edit-appointment').forEach(button => {
+                button.addEventListener('click', function() {
+                    const appointmentId = this.getAttribute('data-id');
+                    editAppointment(appointmentId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-appointment').forEach(button => {
+                button.addEventListener('click', function() {
+                    const appointmentId = this.getAttribute('data-id');
+                    deleteAppointment(appointmentId);
+                });
+            });
+        }
+        
+        // تحميل المواعيد
+        function loadAppointments() {
+            const filter = document.getElementById('appointment-filter').value;
+            const dateFilter = document.getElementById('appointment-date-filter').value;
+            
+            let filteredAppointments = [...appointments];
+            
+            // تطبيق الفلتر حسب النوع
+            if (filter === 'today') {
+                const today = new Date().toISOString().split('T')[0];
+                filteredAppointments = filteredAppointments.filter(app => app.date === today);
+            } else if (filter === 'upcoming') {
+                const today = new Date().toISOString().split('T')[0];
+                filteredAppointments = filteredAppointments.filter(app => app.date >= today);
+            } else if (filter === 'past') {
+                const today = new Date().toISOString().split('T')[0];
+                filteredAppointments = filteredAppointments.filter(app => app.date < today);
+            }
+            
+            // تطبيق الفلتر حسب التاريخ
+            if (dateFilter) {
+                filteredAppointments = filteredAppointments.filter(app => app.date === dateFilter);
+            }
+            
+            // ترتيب المواعيد حسب التاريخ والوقت
+            filteredAppointments.sort((a, b) => {
+                if (a.date !== b.date) {
+                    return a.date.localeCompare(b.date);
+                }
+                return a.time.localeCompare(b.time);
+            });
+            
+            const appointmentsList = document.getElementById('appointments-list');
+            appointmentsList.innerHTML = '';
+            
+            if (filteredAppointments.length === 0) {
+                appointmentsList.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-times"></i><h3>لا توجد مواعيد</h3><p>لم يتم العثور على مواعيد تطابق معايير البحث</p></div>';
+                return;
+            }
+            
+            filteredAppointments.forEach(appointment => {
+                const patient = patients.find(p => p.id == appointment.patientId) || { name: 'مريض محذوف', phone: 'غير متوفر' };
+                const appElement = document.createElement('div');
+                appElement.className = 'appointment-item';
+                
+                appElement.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-avatar">${patient.name.charAt(0)}</div>
+                        <div style="flex: 1;">
+                            <h4>${patient.name}</h4>
+                            <div style="color: #666; margin-bottom: 5px;">
+                                <i class="fas fa-phone"></i> ${patient.phone} | 
+                                <i class="fas fa-calendar"></i> ${formatDate(appointment.date)} | 
+                                <i class="fas fa-clock"></i> ${appointment.time}
+                            </div>
+                            <div style="color: #666; margin-bottom: 5px;">
+                                <i class="fas fa-stethoscope"></i> ${appointment.type}
+                            </div>
+                            ${appointment.notes ? `<div style="color: #666;"><i class="fas fa-sticky-note"></i> ${appointment.notes}</div>` : ''}
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="badge ${getAppointmentStatusBadge(appointment.status)}">${getAppointmentStatusText(appointment.status)}</span>
+                        <div class="action-buttons">
+                            <button class="btn btn-success edit-appointment" data-id="${appointment.id}"><i class="fas fa-edit"></i> تعديل</button>
+                            <button class="btn btn-danger delete-appointment" data-id="${appointment.id}"><i class="fas fa-trash"></i> حذف</button>
+                        </div>
+                    </div>
+                `;
+                
+                appointmentsList.appendChild(appElement);
+            });
+            
+            // إضافة معالجات الأحداث للأزرار
+            document.querySelectorAll('.edit-appointment').forEach(button => {
+                button.addEventListener('click', function() {
+                    const appointmentId = this.getAttribute('data-id');
+                    editAppointment(appointmentId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-appointment').forEach(button => {
+                button.addEventListener('click', function() {
+                    const appointmentId = this.getAttribute('data-id');
+                    deleteAppointment(appointmentId);
+                });
+            });
+        }
+        
+        // تحميل المرضى
+        function loadPatients() {
+            const searchTerm = document.getElementById('patient-search').value.toLowerCase();
+            
+            let filteredPatients = patients;
+            
+            if (searchTerm) {
+                filteredPatients = patients.filter(patient => 
+                    patient.name.toLowerCase().includes(searchTerm) || 
+                    patient.phone.includes(searchTerm)
+                );
+            }
+            
+            const patientsList = document.getElementById('patients-list');
+            patientsList.innerHTML = '';
+            
+            if (filteredPatients.length === 0) {
+                patientsList.innerHTML = '<div class="empty-state"><i class="fas fa-user-times"></i><h3>لا توجد مرضى</h3><p>لم يتم العثور على مرضى تطابق معايير البحث</p></div>';
+                return;
+            }
+            
+            filteredPatients.forEach(patient => {
+                const patientAppointments = appointments.filter(app => app.patientId == patient.id);
+                const patientPayments = payments.filter(p => p.patientId == patient.id);
+                const patientImages = images.filter(img => img.patientId == patient.id);
+                const patientRemaining = remainingAmounts.filter(r => r.patientId == patient.id);
+                
+                // حساب إجمالي المدفوعات
+                let totalPaidSYP = 0;
+                let totalPaidUSD = 0;
+                
+                patientPayments.forEach(payment => {
+                    if (payment.currency === 'SYP') {
+                        totalPaidSYP += payment.amount;
+                    } else {
+                        totalPaidUSD += payment.amount;
+                    }
+                });
+                
+                // حساب المبلغ المتبقي
+                let totalRemainingSYP = 0;
+                let totalRemainingUSD = 0;
+                
+                patientRemaining.forEach(amount => {
+                    if (amount.currency === 'SYP') {
+                        totalRemainingSYP += amount.amount;
+                    } else {
+                        totalRemainingUSD += amount.amount;
+                    }
+                });
+                
+                const patientElement = document.createElement('div');
+                patientElement.className = 'patient-item';
+                
+                patientElement.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-avatar">${patient.name.charAt(0)}</div>
+                        <div style="flex: 1;">
+                            <h4>${patient.name}</h4>
+                            <div style="color: #666; margin-bottom: 5px;">
+                                <i class="fas fa-phone"></i> ${patient.phone}
+                                ${patient.age ? ` | <i class="fas fa-birthday-cake"></i> ${patient.age} سنة` : ''}
+                                ${patient.gender ? ` | <i class="fas fa-${patient.gender === 'ذكر' ? 'male' : 'female'}"></i> ${patient.gender}` : ''}
+                            </div>
+                            ${patient.address ? `<div style="color: #666; margin-bottom: 5px;"><i class="fas fa-map-marker-alt"></i> ${patient.address}</div>` : ''}
+                            <div style="color: #666; margin-bottom: 5px;">
+                                <i class="fas fa-calendar-check"></i> ${patientAppointments.length} موعد | 
+                                <i class="fas fa-images"></i> ${patientImages.length} صورة
+                            </div>
+                            <div style="color: #666; margin-bottom: 5px;">
+                                <i class="fas fa-money-bill-wave"></i> مدفوع: ${totalPaidSYP.toLocaleString()} ل.س / ${totalPaidUSD.toLocaleString()} $
+                            </div>
+                            <div style="color: #666;">
+                                <i class="fas fa-clock"></i> متبقي: ${totalRemainingSYP.toLocaleString()} ل.س / ${totalRemainingUSD.toLocaleString()} $
+                            </div>
+                            ${patient.notes ? `<div style="color: #666; margin-top: 5px;"><i class="fas fa-sticky-note"></i> ${patient.notes}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-info view-patient-profile" data-id="${patient.id}"><i class="fas fa-user"></i> الملف الشخصي</button>
+                        <button class="btn btn-success edit-patient" data-id="${patient.id}"><i class="fas fa-edit"></i> تعديل</button>
+                        <button class="btn btn-warning add-remaining-amount" data-id="${patient.id}"><i class="fas fa-plus"></i> مبلغ متبقي</button>
+                        <button class="btn btn-danger delete-patient" data-id="${patient.id}"><i class="fas fa-trash"></i> حذف</button>
+                    </div>
+                `;
+                
+                patientsList.appendChild(patientElement);
+            });
+            
+            // إضافة معالجات الأحداث للأزرار
+            document.querySelectorAll('.edit-patient').forEach(button => {
+                button.addEventListener('click', function() {
+                    const patientId = this.getAttribute('data-id');
+                    editPatient(patientId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-patient').forEach(button => {
+                button.addEventListener('click', function() {
+                    const patientId = this.getAttribute('data-id');
+                    deletePatient(patientId);
+                });
+            });
+            
+            document.querySelectorAll('.view-patient-profile').forEach(button => {
+                button.addEventListener('click', function() {
+                    const patientId = this.getAttribute('data-id');
+                    viewPatientProfile(patientId);
+                });
+            });
+            
+            document.querySelectorAll('.add-remaining-amount').forEach(button => {
+                button.addEventListener('click', function() {
+                    const patientId = this.getAttribute('data-id');
+                    addRemainingAmount(patientId);
+                });
+            });
+            
+            // تحديث قائمة المرضى في النماذج الأخرى
+            populatePatientSelect();
+            populatePatientFilter();
+            populatePaymentPatientSelect();
+        }
+        
+        // تحميل المدفوعات
+        function loadPayments() {
+            const paymentsList = document.getElementById('payments-list');
+            paymentsList.innerHTML = '';
+            
+            if (payments.length === 0) {
+                paymentsList.innerHTML = '<div class="empty-state"><i class="fas fa-money-bill-wave"></i><h3>لا توجد مدفوعات</h3><p>لم يتم تسجيل أي مدفوعات بعد</p></div>';
+                return;
+            }
+            
+            // ترتيب المدفوعات من الأحدث إلى الأقدم
+            const sortedPayments = [...payments].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedPayments.forEach(payment => {
+                const patient = patients.find(p => p.id == payment.patientId) || { name: 'مريض محذوف' };
+                
+                const paymentElement = document.createElement('div');
+                paymentElement.className = 'appointment-item';
+                
+                paymentElement.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-avatar">${patient.name.charAt(0)}</div>
+                        <div style="flex: 1;">
+                            <h4>${patient.name}</h4>
+                            <div style="color: #666; margin-bottom: 5px;">
+                                <i class="fas fa-money-bill-wave"></i> ${payment.amount.toLocaleString()} ${payment.currency} | 
+                                <i class="fas fa-calendar"></i> ${formatDate(payment.date)} | 
+                                <i class="fas fa-wallet"></i> ${payment.method}
+                            </div>
+                            ${payment.notes ? `<div style="color: #666;"><i class="fas fa-sticky-note"></i> ${payment.notes}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-danger delete-payment" data-id="${payment.id}"><i class="fas fa-trash"></i> حذف</button>
+                    </div>
+                `;
+                
+                paymentsList.appendChild(paymentElement);
+            });
+            
+            // إضافة معالجات الأحداث للأزرار
+            document.querySelectorAll('.delete-payment').forEach(button => {
+                button.addEventListener('click', function() {
+                    const paymentId = this.getAttribute('data-id');
+                    deletePayment(paymentId);
+                });
+            });
+        }
+        
+        // تحميل المبالغ المتبقية
+        function loadRemainingAmounts() {
+            const remainingAmountsList = document.getElementById('remaining-amounts-list');
+            remainingAmountsList.innerHTML = '';
+            
+            if (remainingAmounts.length === 0) {
+                remainingAmountsList.innerHTML = '<div class="empty-state"><i class="fas fa-clock"></i><h3>لا توجد مبالغ متبقية</h3><p>لا توجد مبالغ متبقية مسجلة</p></div>';
+                return;
+            }
+            
+            // تجميع المبالغ المتبقية حسب المريض
+            const patientRemaining = {};
+            
+            remainingAmounts.forEach(amount => {
+                if (!patientRemaining[amount.patientId]) {
+                    patientRemaining[amount.patientId] = {
+                        patient: patients.find(p => p.id == amount.patientId) || { name: 'مريض محذوف' },
+                        amounts: []
+                    };
+                }
+                patientRemaining[amount.patientId].amounts.push(amount);
+            });
+            
+            // عرض المبالغ المتبقية
+            for (const patientId in patientRemaining) {
+                const { patient, amounts } = patientRemaining[patientId];
+                
+                let totalSYP = 0;
+                let totalUSD = 0;
+                
+                amounts.forEach(amount => {
+                    if (amount.currency === 'SYP') {
+                        totalSYP += amount.amount;
+                    } else {
+                        totalUSD += amount.amount;
+                    }
+                });
+                
+                const patientElement = document.createElement('div');
+                patientElement.className = 'card';
+                patientElement.innerHTML = `
+                    <div class="card-header">
+                        <h3><i class="fas fa-user"></i> ${patient.name}</h3>
+                        <div>
+                            <span class="badge badge-warning">${totalSYP.toLocaleString()} ل.س</span>
+                            <span class="badge badge-warning" style="margin-right: 10px;">${totalUSD.toLocaleString()} $</span>
+                        </div>
+                    </div>
+                    <div>
+                        ${amounts.map(amount => `
+                            <div class="appointment-item">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4>${amount.amount.toLocaleString()} ${amount.currency}</h4>
+                                        <div style="color: #666;">${formatDate(amount.createdAt)}</div>
+                                        ${amount.notes ? `<div style="color: #666; margin-top: 5px;">${amount.notes}</div>` : ''}
+                                    </div>
+                                    <button class="btn btn-danger delete-remaining-amount-list" data-id="${amount.id}"><i class="fas fa-trash"></i> حذف</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                remainingAmountsList.appendChild(patientElement);
+            }
+            
+            // إضافة معالجات الأحداث لحذف المبالغ المتبقية
+            document.querySelectorAll('.delete-remaining-amount-list').forEach(button => {
+                button.addEventListener('click', function() {
+                    const amountId = this.getAttribute('data-id');
+                    if (confirm('هل أنت متأكد من أنك تريد حذف هذا المبلغ المتبقي؟')) {
+                        remainingAmounts = remainingAmounts.filter(a => a.id != amountId);
+                        localStorage.setItem('dentalRemainingAmounts', JSON.stringify(remainingAmounts));
+                        loadRemainingAmounts();
+                        loadPatients();
+                        updateStats();
+                        showAlert('تم حذف المبلغ المتبقي بنجاح', 'success');
+                    }
+                });
+            });
+        }
+        
+        // تحميل معرض الصور
+        function loadGallery() {
+            const patientFilter = document.getElementById('patient-filter').value;
+            const searchTerm = document.getElementById('image-search').value.toLowerCase();
+            
+            let filteredImages = images;
+            
+            if (patientFilter !== 'all') {
+                filteredImages = filteredImages.filter(image => image.patientId == patientFilter);
+            }
+            
+            if (searchTerm) {
+                filteredImages = filteredImages.filter(image => 
+                    image.description.toLowerCase().includes(searchTerm) ||
+                    (image.tags && image.tags.some(tag => tag.toLowerCase().includes(searchTerm)))
+                );
+            }
+            
+            const galleryContent = document.getElementById('gallery-content');
+            galleryContent.innerHTML = '';
+            
+            if (filteredImages.length === 0) {
+                galleryContent.innerHTML = '<div class="empty-state"><i class="fas fa-images"></i><h3>لا توجد صور</h3><p>لم يتم العثور على صور تطابق معايير البحث</p></div>';
+                return;
+            }
+            
+            const gallery = document.createElement('div');
+            gallery.className = 'image-gallery';
+            
+            filteredImages.forEach(image => {
+                const patient = patients.find(p => p.id == image.patientId) || { name: 'مريض محذوف' };
+                
+                const imageCard = document.createElement('div');
+                imageCard.className = 'image-card';
+                
+                imageCard.innerHTML = `
+                    <div class="image-actions">
+                        <button class="view-image" data-id="${image.id}"><i class="fas fa-eye"></i></button>
+                        <button class="delete-image" data-id="${image.id}"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <img src="${image.url}" alt="${image.description}">
+                    <div class="image-info">
+                        <div style="font-weight: 500; margin-bottom: 5px;">${patient.name}</div>
+                        <div style="color: #666; font-size: 0.9rem; margin-bottom: 5px;">${image.description}</div>
+                        <div style="margin-top: 5px;">
+                            ${image.tags && image.tags.map(tag => `<span style="background: #e9ecef; padding: 2px 5px; border-radius: 3px; font-size: 0.8rem; margin-left: 3px;">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                gallery.appendChild(imageCard);
+            });
+            
+            galleryContent.appendChild(gallery);
+            
+            // إضافة معالجات الأحداث للأزرار
+            document.querySelectorAll('.view-image').forEach(button => {
+                button.addEventListener('click', function() {
+                    const imageId = this.getAttribute('data-id');
+                    viewImage(imageId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-image').forEach(button => {
+                button.addEventListener('click', function() {
+                    const imageId = this.getAttribute('data-id');
+                    confirmDeleteImage(imageId);
+                });
+            });
+        }
+        
+        // تحميل التقارير
+        function loadReports() {
+            const reportsContent = document.getElementById('reports-content');
+            
+            // إحصائيات المواعيد
+            const today = new Date().toISOString().split('T')[0];
+            const monthStart = today.substring(0, 7) + '-01';
+            
+            const todayApps = appointments.filter(app => app.date === today);
+            const monthApps = appointments.filter(app => app.date >= monthStart);
+            
+            // إحصائيات حسب نوع الموعد
+            const appointmentTypes = {};
+            monthApps.forEach(app => {
+                if (appointmentTypes[app.type]) {
+                    appointmentTypes[app.type]++;
+                } else {
+                    appointmentTypes[app.type] = 1;
+                }
+            });
+            
+            let typeStatsHTML = '';
+            for (const type in appointmentTypes) {
+                typeStatsHTML += `<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                    <span>${type}</span>
+                    <span>${appointmentTypes[type]}</span>
+                </div>`;
+            }
+            
+            // إحصائيات المدفوعات
+            let totalIncomeSYP = 0;
+            let totalIncomeUSD = 0;
+            
+            payments.forEach(payment => {
+                if (payment.currency === 'SYP') {
+                    totalIncomeSYP += payment.amount;
+                } else {
+                    totalIncomeUSD += payment.amount;
+                }
+            });
+            
+            // إحصائيات المبالغ المتبقية
+            let totalRemainingSYP = 0;
+            let totalRemainingUSD = 0;
+            
+            remainingAmounts.forEach(amount => {
+                if (amount.currency === 'SYP') {
+                    totalRemainingSYP += amount.amount;
+                } else {
+                    totalRemainingUSD += amount.amount;
+                }
+            });
+            
+            reportsContent.innerHTML = `
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> إحصائيات المواعيد</h3>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
+                            <span>مواعيد اليوم</span>
+                            <span style="font-weight: 600;">${todayApps.length}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
+                            <span>مواعيد هذا الشهر</span>
+                            <span style="font-weight: 600;">${monthApps.length}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0;">
+                            <span>إجمالي المواعيد</span>
+                            <span style="font-weight: 600;">${appointments.length}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-teeth"></i> المواعيد حسب النوع</h3>
+                        </div>
+                        ${typeStatsHTML || '<p style="padding: 20px; text-align: center; color: #666;">لا توجد بيانات</p>'}
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-money-bill-wave"></i> إحصائيات المدفوعات</h3>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
+                            <span>إجمالي المدخول (ل.س)</span>
+                            <span style="font-weight: 600;">${totalIncomeSYP.toLocaleString()} ل.س</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
+                            <span>إجمالي المدخول ($)</span>
+                            <span style="font-weight: 600;">${totalIncomeUSD.toLocaleString()} $</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
+                            <span>المبالغ المتبقية (ل.س)</span>
+                            <span style="font-weight: 600;">${totalRemainingSYP.toLocaleString()} ل.س</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0;">
+                            <span>المبالغ المتبقية ($)</span>
+                            <span style="font-weight: 600;">${totalRemainingUSD.toLocaleString()} $</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // تحميل الإعدادات
+        function loadSettings() {
+            const settingsContent = document.getElementById('settings-content');
+            
+            settingsContent.innerHTML = `
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-cog"></i> إعدادات النظام</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clinic-name">اسم العيادة</label>
+                        <input type="text" id="clinic-name" class="form-control" value="${settings.clinicName}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clinic-phone">هاتف العيادة</label>
+                        <input type="tel" id="clinic-phone" class="form-control" value="${settings.clinicPhone}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clinic-address">عنوان العيادة</label>
+                        <textarea id="clinic-address" class="form-control" rows="2">${settings.clinicAddress}</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="exchange-rate">سعر صرف الدولار (ل.س)</label>
+                        <input type="number" id="exchange-rate" class="form-control" value="${settings.exchangeRate}" min="1" step="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="working-hours">ساعات العمل</label>
+                        <textarea id="working-hours" class="form-control" rows="3">${settings.workingHours}</textarea>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-primary" id="save-settings"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+                        <button class="btn btn-danger" id="reset-data" style="margin-right: 10px;"><i class="fas fa-trash"></i> مسح جميع البيانات</button>
+                    </div>
+                </div>
+            `;
+            
+            // إضافة معالجات الأحداث للإعدادات
+            document.getElementById('save-settings').addEventListener('click', function() {
+                saveSettings();
+            });
+            
+            document.getElementById('reset-data').addEventListener('click', function() {
+                if (confirm('هل أنت متأكد من أنك تريد مسح جميع البيانات؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                    localStorage.clear();
+                    appointments = [];
+                    patients = [];
+                    images = [];
+                    payments = [];
+                    treatments = [];
+                    remainingAmounts = [];
+                    settings = {
+                        clinicName: "عيادة الأسنان",
+                        clinicPhone: "+966500000000",
+                        clinicAddress: "الرياض، المملكة العربية السعودية",
+                        workingHours: "من الساعة 9:00 صباحاً إلى 5:00 مساءً\nمن السبت إلى الخميس",
+                        exchangeRate: 4500
+                    };
+                    loadAppointments();
+                    loadPatients();
+                    loadPayments();
+                    loadGallery();
+                    updateStats();
+                    loadSettings();
+                    showAlert('تم مسح جميع البيانات', 'success');
+                }
+            });
+        }
+        
+        // حفظ الإعدادات
+        function saveSettings() {
+            settings = {
+                clinicName: document.getElementById('clinic-name').value,
+                clinicPhone: document.getElementById('clinic-phone').value,
+                clinicAddress: document.getElementById('clinic-address').value,
+                workingHours: document.getElementById('working-hours').value,
+                exchangeRate: parseFloat(document.getElementById('exchange-rate').value)
+            };
+            
+            localStorage.setItem('dentalSettings', JSON.stringify(settings));
+            showAlert('تم حفظ الإعدادات بنجاح', 'success');
+        }
+        
+        // تعبئة قائمة المرضى في النماذج
+        function populatePatientSelect() {
+            const patientSelect = document.getElementById('patient-select');
+            patientSelect.innerHTML = '<option value="">اختر المريض</option>';
+            
+            patients.forEach(patient => {
+                const option = document.createElement('option');
+                option.value = patient.id;
+                option.textContent = patient.name;
+                patientSelect.appendChild(option);
+            });
+        }
+        
+        function populatePatientFilter() {
+            const patientFilter = document.getElementById('patient-filter');
+            patientFilter.innerHTML = '<option value="all">جميع المرضى</option>';
+            
+            patients.forEach(patient => {
+                const option = document.createElement('option');
+                option.value = patient.id;
+                option.textContent = patient.name;
+                patientFilter.appendChild(option);
+            });
+        }
+        
+        function populatePaymentPatientSelect() {
+            const patientSelect = document.getElementById('payment-patient-select');
+            patientSelect.innerHTML = '<option value="">اختر المريض</option>';
+            
+            patients.forEach(patient => {
+                const option = document.createElement('option');
+                option.value = patient.id;
+                option.textContent = patient.name;
+                patientSelect.appendChild(option);
+            });
+        }
+        
+        // حفظ موعد
+        function saveAppointment() {
+            const form = document.getElementById('appointment-form');
+            const editId = form.getAttribute('data-edit-id');
+            
+            const appointmentData = {
+                patientId: document.getElementById('patient-select').value,
+                date: document.getElementById('appointment-date').value,
+                time: document.getElementById('appointment-time').value,
+                type: document.getElementById('appointment-type').value,
+                notes: document.getElementById('appointment-notes').value,
+                status: 'مؤكد',
+                cost: 0,
+                createdAt: new Date().toISOString()
+            };
+            
+            if (editId) {
+                // تحديث موعد موجود
+                const index = appointments.findIndex(app => app.id == editId);
+                if (index !== -1) {
+                    appointments[index] = { ...appointments[index], ...appointmentData };
+                }
+            } else {
+                // إضافة موعد جديد
+                appointmentData.id = Date.now().toString();
+                appointments.push(appointmentData);
+            }
+            
+            // حفظ في localStorage
+            localStorage.setItem('dentalAppointments', JSON.stringify(appointments));
+            
+            // إغلاق النموذج وتحديث البيانات
+            document.getElementById('appointment-modal').classList.remove('active');
+            loadAppointments();
+            updateStats();
+            
+            // إظهار رسالة نجاح
+            showAlert('تم حفظ الموعد بنجاح', 'success');
+        }
+        
+        // حفظ مريض
+        function savePatient() {
+            const form = document.getElementById('patient-form');
+            const editId = form.getAttribute('data-edit-id');
+            
+            const patientData = {
+                name: document.getElementById('patient-name').value,
+                phone: document.getElementById('patient-phone').value,
+                age: document.getElementById('patient-age').value,
+                gender: document.getElementById('patient-gender').value,
+                address: document.getElementById('patient-address').value,
+                notes: document.getElementById('patient-notes').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            if (editId) {
+                // تحديث مريض موجود
+                const index = patients.findIndex(p => p.id == editId);
+                if (index !== -1) {
+                    patients[index] = { ...patients[index], ...patientData };
+                }
+            } else {
+                // إضافة مريض جديد
+                patientData.id = Date.now().toString();
+                patients.push(patientData);
+            }
+            
+            // حفظ في localStorage
+            localStorage.setItem('dentalPatients', JSON.stringify(patients));
+            
+            // إغلاق النموذج وتحديث البيانات
+            document.getElementById('patient-modal').classList.remove('active');
+            loadPatients();
+            updateStats();
+            
+            // إظهار رسالة نجاح
+            showAlert('تم حفظ المريض بنجاح', 'success');
+        }
+        
+        // حفظ دفعة
+        function savePayment() {
+            const form = document.getElementById('payment-form');
+            
+            const paymentData = {
+                patientId: document.getElementById('payment-patient-select').value,
+                amount: parseFloat(document.getElementById('payment-amount').value),
+                currency: document.getElementById('payment-currency').value,
+                date: document.getElementById('payment-date').value,
+                method: document.getElementById('payment-method').value,
+                notes: document.getElementById('payment-notes').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            paymentData.id = Date.now().toString();
+            payments.push(paymentData);
+            
+            // حفظ في localStorage
+            localStorage.setItem('dentalPayments', JSON.stringify(payments));
+            
+            // إغلاق النموذج وتحديث البيانات
+            document.getElementById('payment-modal').classList.remove('active');
+            loadPayments();
+            updateStats();
+            
+            // إظهار رسالة نجاح
+            showAlert('تم حفظ الدفعة بنجاح', 'success');
+        }
+        
+        // حفظ علاج
+        function saveTreatment() {
+            const form = document.getElementById('treatment-form');
+            
+            const treatmentData = {
+                patientId: document.getElementById('treatment-patient-id').value,
+                type: document.getElementById('treatment-type').value,
+                tooth: document.getElementById('treatment-tooth').value,
+                date: document.getElementById('treatment-date').value,
+                cost: document.getElementById('treatment-cost').value ? parseFloat(document.getElementById('treatment-cost').value) : 0,
+                costCurrency: document.getElementById('treatment-cost-currency').value,
+                notes: document.getElementById('treatment-notes').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            treatmentData.id = Date.now().toString();
+            treatments.push(treatmentData);
+            
+            // حفظ في localStorage
+            localStorage.setItem('dentalTreatments', JSON.stringify(treatments));
+            
+            // إغلاق النموذج وتحديث البيانات
+            document.getElementById('treatment-modal').classList.remove('active');
+            
+            // إعادة تحميل ملف المريض إذا كان مفتوحاً
+            if (currentPatientProfileId) {
+                viewPatientProfile(currentPatientProfileId);
+            }
+            
+            // إظهار رسالة نجاح
+            showAlert('تم حفظ العلاج بنجاح', 'success');
+        }
+        
+        // حفظ مبلغ متبقي
+        function saveRemainingAmount() {
+            const form = document.getElementById('remaining-amount-form');
+            
+            const remainingAmountData = {
+                patientId: document.getElementById('remaining-amount-patient-id').value,
+                amount: parseFloat(document.getElementById('remaining-amount').value),
+                currency: document.getElementById('remaining-amount-currency').value,
+                notes: document.getElementById('remaining-amount-notes').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            remainingAmountData.id = Date.now().toString();
+            remainingAmounts.push(remainingAmountData);
+            
+            // حفظ في localStorage
+            localStorage.setItem('dentalRemainingAmounts', JSON.stringify(remainingAmounts));
+            
+            // إغلاق النموذج وتحديث البيانات
+            document.getElementById('remaining-amount-modal').classList.remove('active');
+            loadPatients();
+            updateStats();
+            
+            // إعادة تحميل ملف المريض إذا كان مفتوحاً
+            if (currentPatientProfileId) {
+                viewPatientProfile(currentPatientProfileId);
+            }
+            
+            // إظهار رسالة نجاح
+            showAlert('تم حفظ المبلغ المتبقي بنجاح', 'success');
+        }
+        
+        // تحرير موعد
+        function editAppointment(id) {
+            const appointment = appointments.find(app => app.id == id);
+            if (!appointment) return;
+            
+            document.getElementById('appointment-modal-title').innerHTML = '<i class="fas fa-edit"></i> تعديل الموعد';
+            document.getElementById('patient-select').value = appointment.patientId;
+            document.getElementById('appointment-date').value = appointment.date;
+            document.getElementById('appointment-time').value = appointment.time;
+            document.getElementById('appointment-type').value = appointment.type;
+            document.getElementById('appointment-notes').value = appointment.notes || '';
+            
+            document.getElementById('appointment-form').setAttribute('data-edit-id', id);
+            document.getElementById('appointment-modal').classList.add('active');
+        }
+        
+        // تحرير مريض
+        function editPatient(id) {
+            const patient = patients.find(p => p.id == id);
+            if (!patient) return;
+            
+            document.getElementById('patient-modal-title').innerHTML = '<i class="fas fa-edit"></i> تعديل بيانات المريض';
+            document.getElementById('patient-name').value = patient.name;
+            document.getElementById('patient-phone').value = patient.phone;
+            document.getElementById('patient-age').value = patient.age || '';
+            document.getElementById('patient-gender').value = patient.gender || '';
+            document.getElementById('patient-address').value = patient.address || '';
+            document.getElementById('patient-notes').value = patient.notes || '';
+            
+            document.getElementById('patient-form').setAttribute('data-edit-id', id);
+            document.getElementById('patient-modal').classList.add('active');
+        }
+        
+        // عرض ملف المريض
+        function viewPatientProfile(id) {
+            currentPatientProfileId = id;
+            const patient = patients.find(p => p.id == id);
+            if (!patient) return;
+            
+            const patientAppointments = appointments.filter(app => app.patientId == id);
+            const patientPayments = payments.filter(p => p.patientId == id);
+            const patientImages = images.filter(img => img.patientId == id);
+            const patientTreatments = treatments.filter(t => t.patientId == id);
+            const patientRemaining = remainingAmounts.filter(r => r.patientId == id);
+            
+            // حساب إجمالي المدفوعات
+            let totalPaidSYP = 0;
+            let totalPaidUSD = 0;
+            
+            patientPayments.forEach(payment => {
+                if (payment.currency === 'SYP') {
+                    totalPaidSYP += payment.amount;
+                } else {
+                    totalPaidUSD += payment.amount;
+                }
+            });
+            
+            // حساب المبلغ المتبقي
+            let totalRemainingSYP = 0;
+            let totalRemainingUSD = 0;
+            
+            patientRemaining.forEach(amount => {
+                if (amount.currency === 'SYP') {
+                    totalRemainingSYP += amount.amount;
+                } else {
+                    totalRemainingUSD += amount.amount;
+                }
+            });
+            
+            document.getElementById('patient-profile-modal-title').innerHTML = `<i class="fas fa-user"></i> ملف المريض: ${patient.name}`;
+            
+            const profileContent = document.getElementById('patient-profile-content');
+            profileContent.innerHTML = `
+                <div class="tabs">
+                    <div class="tab active" data-tab="info">المعلومات الأساسية</div>
+                    <div class="tab" data-tab="medical">المعلومات الطبية</div>
+                    <div class="tab" data-tab="appointments">المواعيد</div>
+                    <div class="tab" data-tab="payments">المدفوعات</div>
+                    <div class="tab" data-tab="treatments">العلاجات</div>
+                    <div class="tab" data-tab="gallery">الصور</div>
+                    <div class="tab" data-tab="financial">الحالة المالية</div>
+                </div>
+                
+                <div class="tab-content active" id="tab-info">
+                    <div class="user-info">
+                        <div class="user-avatar">${patient.name.charAt(0)}</div>
+                        <div>
+                            <h3>${patient.name}</h3>
+                            <div style="color: #666;">${patient.phone}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-info-circle"></i> المعلومات الشخصية</h3>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <label>العمر:</label>
+                                    <p>${patient.age || 'غير محدد'} سنة</p>
+                                </div>
+                                <div>
+                                    <label>الجنس:</label>
+                                    <p>${patient.gender || 'غير محدد'}</p>
+                                </div>
+                                <div style="grid-column: 1 / -1;">
+                                    <label>العنوان:</label>
+                                    <p>${patient.address || 'غير محدد'}</p>
+                                </div>
+                                <div style="grid-column: 1 / -1;">
+                                    <label>ملاحظات عامة:</label>
+                                    <p>${patient.notes || 'لا توجد ملاحظات'}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-bar"></i> الإحصائيات</h3>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                                <div style="text-align: center;">
+                                    <h4>${patientAppointments.length}</h4>
+                                    <p>عدد المواعيد</p>
+                                </div>
+                                <div style="text-align: center;">
+                                    <h4>${patientImages.length}</h4>
+                                    <p>عدد الصور</p>
+                                </div>
+                                <div style="text-align: center;">
+                                    <h4>${patientTreatments.length}</h4>
+                                    <p>عدد العلاجات</p>
+                                </div>
+                                <div style="text-align: center;">
+                                    <h4>${patientPayments.length}</h4>
+                                    <p>عدد المدفوعات</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="tab-medical">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-heartbeat"></i> المعلومات الطبية</h3>
+                            <button class="btn btn-primary" id="edit-medical-info"><i class="fas fa-edit"></i> تعديل</button>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div class="form-group">
+                                <label>الأمراض المزمنة:</label>
+                                <p id="medical-diseases">${patient.medicalInfo?.diseases || 'لا توجد أمراض مزمنة مسجلة'}</p>
+                                <textarea id="medical-diseases-input" class="form-control" rows="3" style="display: none;" placeholder="أدخل الأمراض المزمنة إن وجدت...">${patient.medicalInfo?.diseases || ''}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>الأدوية المستخدمة:</label>
+                                <p id="medical-medications">${patient.medicalInfo?.medications || 'لا توجد أدوية مسجلة'}</p>
+                                <textarea id="medical-medications-input" class="form-control" rows="3" style="display: none;" placeholder="أدخل الأدوية المستخدمة...">${patient.medicalInfo?.medications || ''}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>الحساسيات:</label>
+                                <p id="medical-allergies">${patient.medicalInfo?.allergies || 'لا توجد حساسيات مسجلة'}</p>
+                                <textarea id="medical-allergies-input" class="form-control" rows="2" style="display: none;" placeholder="أدخل الحساسيات إن وجدت...">${patient.medicalInfo?.allergies || ''}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>ملاحظات طبية إضافية:</label>
+                                <p id="medical-notes">${patient.medicalInfo?.notes || 'لا توجد ملاحظات طبية إضافية'}</p>
+                                <textarea id="medical-notes-input" class="form-control" rows="3" style="display: none;" placeholder="أدخل أي ملاحظات طبية إضافية...">${patient.medicalInfo?.notes || ''}</textarea>
+                            </div>
+                            <div id="medical-save-buttons" style="display: none;">
+                                <button class="btn btn-primary" id="save-medical-info"><i class="fas fa-save"></i> حفظ المعلومات</button>
+                                <button class="btn btn-outline" id="cancel-medical-edit" style="margin-right: 10px;">إلغاء</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="tab-appointments">
+                    <h3>مواعيد المريض</h3>
+                    ${patientAppointments.length > 0 ? 
+                        patientAppointments.map(app => `
+                            <div class="appointment-item">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div>
+                                        <h4>${app.type}</h4>
+                                        <div style="color: #666;">${formatDate(app.date)} - ${app.time}</div>
+                                        ${app.notes ? `<div style="color: #666; margin-top: 5px;">${app.notes}</div>` : ''}
+                                    </div>
+                                    <span class="badge ${getAppointmentStatusBadge(app.status)}">${getAppointmentStatusText(app.status)}</span>
+                                </div>
+                            </div>
+                        `).join('') 
+                        : '<p>لا توجد مواعيد مسجلة لهذا المريض</p>'
+                    }
+                </div>
+                
+                <div class="tab-content" id="tab-payments">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>سجل المدفوعات</h3>
+                        <button class="btn btn-primary" id="add-payment-from-profile" data-patient-id="${patient.id}"><i class="fas fa-plus"></i> إضافة دفعة</button>
+                    </div>
+                    ${patientPayments.length > 0 ? 
+                        patientPayments.map(payment => `
+                            <div class="appointment-item">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div>
+                                        <h4>${payment.amount.toLocaleString()} ${payment.currency}</h4>
+                                        <div style="color: #666;">${formatDate(payment.date)} - ${payment.method}</div>
+                                        ${payment.notes ? `<div style="color: #666; margin-top: 5px;">${payment.notes}</div>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('') 
+                        : '<p>لا توجد مدفوعات مسجلة لهذا المريض</p>'
+                    }
+                </div>
+                
+                <div class="tab-content" id="tab-treatments">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>سجل العلاجات</h3>
+                        <button class="btn btn-primary" id="add-treatment-btn-profile"><i class="fas fa-plus"></i> إضافة علاج جديد</button>
+                    </div>
+                    ${patientTreatments.length > 0 ? 
+                        patientTreatments.map(treatment => `
+                            <div class="appointment-item">
+                                <div>
+                                    <h4>${treatment.type} ${treatment.tooth ? `- ${treatment.tooth}` : ''}</h4>
+                                    <div style="color: #666;">${formatDate(treatment.date)}</div>
+                                    ${treatment.cost > 0 ? `<div style="color: #666;">التكلفة: ${treatment.cost.toLocaleString()} ${treatment.costCurrency}</div>` : ''}
+                                    ${treatment.notes ? `<div style="color: #666; margin-top: 5px;">${treatment.notes}</div>` : ''}
+                                </div>
+                            </div>
+                        `).join('') 
+                        : '<p>لا توجد علاجات مسجلة لهذا المريض</p>'
+                    }
+                </div>
+                
+                <div class="tab-content" id="tab-gallery">
+                    <h3>معرض الصور</h3>
+                    ${patientImages.length > 0 ? 
+                        `<div class="image-gallery">
+                            ${patientImages.map(image => `
+                                <div class="image-card">
+                                    <div class="image-actions">
+                                        <button class="view-image" data-id="${image.id}"><i class="fas fa-eye"></i></button>
+                                    </div>
+                                    <img src="${image.url}" alt="${image.description}">
+                                    <div class="image-info">
+                                        <div style="color: #666; font-size: 0.9rem;">${image.description}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>` 
+                        : '<p>لا توجد صور مسجلة لهذا المريض</p>'
+                    }
+                </div>
+                
+                <div class="tab-content" id="tab-financial">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>الحالة المالية</h3>
+                        <button class="btn btn-warning" id="add-remaining-amount-btn-profile"><i class="fas fa-plus"></i> إضافة مبلغ متبقي</button>
+                    </div>
+                    
+                    <div class="payment-summary">
+                        <div class="payment-item">
+                            <h4>المبالغ المدفوعة (ل.س)</h4>
+                            <p>${totalPaidSYP.toLocaleString()} ل.س</p>
+                        </div>
+                        <div class="payment-item">
+                            <h4>المبالغ المدفوعة ($)</h4>
+                            <p>${totalPaidUSD.toLocaleString()} $</p>
+                        </div>
+                        <div class="payment-item">
+                            <h4>المبالغ المتبقية (ل.س)</h4>
+                            <p>${totalRemainingSYP.toLocaleString()} ل.س</p>
+                        </div>
+                        <div class="payment-item">
+                            <h4>المبالغ المتبقية ($)</h4>
+                            <p>${totalRemainingUSD.toLocaleString()} $</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">تفاصيل المبالغ المتبقية</h3>
+                    ${patientRemaining.length > 0 ? 
+                        patientRemaining.map(amount => `
+                            <div class="appointment-item">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div>
+                                        <h4>${amount.amount.toLocaleString()} ${amount.currency}</h4>
+                                        <div style="color: #666;">${formatDate(amount.createdAt)}</div>
+                                        ${amount.notes ? `<div style="color: #666; margin-top: 5px;">${amount.notes}</div>` : ''}
+                                    </div>
+                                    <button class="btn btn-danger delete-remaining-amount" data-id="${amount.id}"><i class="fas fa-trash"></i> حذف</button>
+                                </div>
+                            </div>
+                        `).join('') 
+                        : '<p>لا توجد مبالغ متبقية مسجلة لهذا المريض</p>'
+                    }
+                </div>
+            `;
+            
+            // إضافة معالجات الأحداث للتبويبات
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    document.getElementById(`tab-${this.getAttribute('data-tab')}`).classList.add('active');
+                });
+            });
+            
+            // إضافة معالجات الأحداث للصور
+            document.querySelectorAll('.view-image').forEach(button => {
+                button.addEventListener('click', function() {
+                    const imageId = this.getAttribute('data-id');
+                    viewImage(imageId);
+                });
+            });
+            
+            // إضافة معالجات الأحداث للمعلومات الطبية
+            document.getElementById('edit-medical-info').addEventListener('click', function() {
+                // إظهار حقول التعديل
+                document.getElementById('medical-diseases').style.display = 'none';
+                document.getElementById('medical-medications').style.display = 'none';
+                document.getElementById('medical-allergies').style.display = 'none';
+                document.getElementById('medical-notes').style.display = 'none';
+                
+                document.getElementById('medical-diseases-input').style.display = 'block';
+                document.getElementById('medical-medications-input').style.display = 'block';
+                document.getElementById('medical-allergies-input').style.display = 'block';
+                document.getElementById('medical-notes-input').style.display = 'block';
+                
+                document.getElementById('medical-save-buttons').style.display = 'block';
+                document.getElementById('edit-medical-info').style.display = 'none';
+            });
+            
+            document.getElementById('cancel-medical-edit').addEventListener('click', function() {
+                // إخفاء حقول التعديل
+                document.getElementById('medical-diseases').style.display = 'block';
+                document.getElementById('medical-medications').style.display = 'block';
+                document.getElementById('medical-allergies').style.display = 'block';
+                document.getElementById('medical-notes').style.display = 'block';
+                
+                document.getElementById('medical-diseases-input').style.display = 'none';
+                document.getElementById('medical-medications-input').style.display = 'none';
+                document.getElementById('medical-allergies-input').style.display = 'none';
+                document.getElementById('medical-notes-input').style.display = 'none';
+                
+                document.getElementById('medical-save-buttons').style.display = 'none';
+                document.getElementById('edit-medical-info').style.display = 'block';
+                
+                // إعادة تعيين القيم
+                document.getElementById('medical-diseases-input').value = patient.medicalInfo?.diseases || '';
+                document.getElementById('medical-medications-input').value = patient.medicalInfo?.medications || '';
+                document.getElementById('medical-allergies-input').value = patient.medicalInfo?.allergies || '';
+                document.getElementById('medical-notes-input').value = patient.medicalInfo?.notes || '';
+            });
+            
+            document.getElementById('save-medical-info').addEventListener('click', function() {
+                // حفظ المعلومات الطبية
+                if (!patient.medicalInfo) {
+                    patient.medicalInfo = {};
+                }
+                
+                patient.medicalInfo.diseases = document.getElementById('medical-diseases-input').value;
+                patient.medicalInfo.medications = document.getElementById('medical-medications-input').value;
+                patient.medicalInfo.allergies = document.getElementById('medical-allergies-input').value;
+                patient.medicalInfo.notes = document.getElementById('medical-notes-input').value;
+                
+                // تحديث العرض
+                document.getElementById('medical-diseases').textContent = patient.medicalInfo.diseases || 'لا توجد أمراض مزمنة مسجلة';
+                document.getElementById('medical-medications').textContent = patient.medicalInfo.medications || 'لا توجد أدوية مسجلة';
+                document.getElementById('medical-allergies').textContent = patient.medicalInfo.allergies || 'لا توجد حساسيات مسجلة';
+                document.getElementById('medical-notes').textContent = patient.medicalInfo.notes || 'لا توجد ملاحظات طبية إضافية';
+                
+                // حفظ في localStorage
+                localStorage.setItem('dentalPatients', JSON.stringify(patients));
+                
+                // إخفاء حقول التعديل
+                document.getElementById('cancel-medical-edit').click();
+                
+                showAlert('تم حفظ المعلومات الطبية بنجاح', 'success');
+            });
+            
+            // إضافة معالجات الأحداث للأزرار
+            document.getElementById('add-treatment-btn-profile').addEventListener('click', function() {
+                document.getElementById('treatment-patient-id').value = id;
+                document.getElementById('treatment-form').reset();
+                document.getElementById('treatment-date').value = new Date().toISOString().split('T')[0];
+                document.getElementById('treatment-modal').classList.add('active');
+            });
+            
+            document.getElementById('add-remaining-amount-btn-profile').addEventListener('click', function() {
+                document.getElementById('remaining-amount-patient-id').value = id;
+                document.getElementById('remaining-amount-form').reset();
+                document.getElementById('remaining-amount-modal').classList.add('active');
+            });
+            
+            // إضافة معالجات الأحداث لحذف المبالغ المتبقية
+            document.querySelectorAll('.delete-remaining-amount').forEach(button => {
+                button.addEventListener('click', function() {
+                    const amountId = this.getAttribute('data-id');
+                    if (confirm('هل أنت متأكد من أنك تريد حذف هذا المبلغ المتبقي؟')) {
+                        remainingAmounts = remainingAmounts.filter(a => a.id != amountId);
+                        localStorage.setItem('dentalRemainingAmounts', JSON.stringify(remainingAmounts));
+                        viewPatientProfile(id);
+                        loadPatients();
+                        updateStats();
+                        showAlert('تم حذف المبلغ المتبقي بنجاح', 'success');
+                    }
+                });
+            });
+            
+            document.getElementById('patient-profile-modal').classList.add('active');
+        }
+        
+        // إضافة مبلغ متبقي
+        function addRemainingAmount(patientId) {
+            document.getElementById('remaining-amount-patient-id').value = patientId;
+            document.getElementById('remaining-amount-form').reset();
+            document.getElementById('remaining-amount-modal').classList.add('active');
+        }
+        
+        // حذف موعد
+        function deleteAppointment(id) {
+            if (confirm('هل أنت متأكد من أنك تريد حذف هذا الموعد؟')) {
+                appointments = appointments.filter(app => app.id != id);
+                localStorage.setItem('dentalAppointments', JSON.stringify(appointments));
+                loadAppointments();
+                updateStats();
+                showAlert('تم حذف الموعد بنجاح', 'success');
+            }
+        }
+        
+        // حذف مريض
+        function deletePatient(id) {
+            if (confirm('هل أنت متأكد من أنك تريد حذف هذا المريض؟ سيتم حذف جميع مواعيده ومدفوعاته أيضاً.')) {
+                // حذف المريض
+                patients = patients.filter(p => p.id != id);
+                localStorage.setItem('dentalPatients', JSON.stringify(patients));
+                
+                // حذف مواعيد المريض
+                appointments = appointments.filter(app => app.patientId != id);
+                localStorage.setItem('dentalAppointments', JSON.stringify(appointments));
+                
+                // حذف صور المريض
+                images = images.filter(img => img.patientId != id);
+                localStorage.setItem('dentalImages', JSON.stringify(images));
+                
+                // حذف مدفوعات المريض
+                payments = payments.filter(p => p.patientId != id);
+                localStorage.setItem('dentalPayments', JSON.stringify(payments));
+                
+                // حذف علاجات المريض
+                treatments = treatments.filter(t => t.patientId != id);
+                localStorage.setItem('dentalTreatments', JSON.stringify(treatments));
+                
+                // حذف المبالغ المتبقية للمريض
+                remainingAmounts = remainingAmounts.filter(r => r.patientId != id);
+                localStorage.setItem('dentalRemainingAmounts', JSON.stringify(remainingAmounts));
+                
+                loadPatients();
+                loadAppointments();
+                loadPayments();
+                loadGallery();
+                updateStats();
+                showAlert('تم حذف المريض وبياناته بنجاح', 'success');
+            }
+        }
+        
+        // حذف دفعة
+        function deletePayment(id) {
+            if (confirm('هل أنت متأكد من أنك تريد حذف هذه الدفعة؟')) {
+                payments = payments.filter(p => p.id != id);
+                localStorage.setItem('dentalPayments', JSON.stringify(payments));
+                loadPayments();
+                updateStats();
+                showAlert('تم حذف الدفعة بنجاح', 'success');
+            }
+        }
+        
+        // رفع صورة
+        function uploadImage(file) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const imageData = {
+                    id: Date.now().toString(),
+                    url: e.target.result,
+                    patientId: document.getElementById('patient-filter').value !== 'all' ? document.getElementById('patient-filter').value : '',
+                    description: `صورة ${new Date().toLocaleDateString('ar-EG')}`,
+                    tags: [],
+                    uploadedAt: new Date().toISOString()
+                };
+                
+                images.push(imageData);
+                localStorage.setItem('dentalImages', JSON.stringify(images));
+                
+                loadGallery();
+                updateStats();
+                showAlert('تم رفع الصورة بنجاح', 'success');
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // عرض صورة
+        function viewImage(id) {
+            const image = images.find(img => img.id == id);
+            if (!image) return;
+            
+            const patient = patients.find(p => p.id == image.patientId) || { name: 'مريض محذوف' };
+            
+            document.getElementById('modal-image').src = image.url;
+            document.getElementById('image-modal-title').innerHTML = `<i class="fas fa-image"></i> ${image.description}`;
+            
+            const imageDetails = document.getElementById('image-details');
+            imageDetails.innerHTML = `
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-info-circle"></i> معلومات الصورة</h3>
+                    </div>
+                    <div style="padding: 15px;">
+                        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <span>المريض:</span>
+                            <span style="font-weight: 500;">${patient.name}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <span>تاريخ الرفع:</span>
+                            <span style="font-weight: 500;">${formatDate(image.uploadedAt)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <span>الوصف:</span>
+                            <span style="font-weight: 500;">${image.description}</span>
+                        </div>
+                        ${image.tags && image.tags.length > 0 ? `
+                        <div style="display: flex; justify-content: space-between; padding: 10px 0;">
+                            <span>الوسوم:</span>
+                            <span style="font-weight: 500;">${image.tags.join(', ')}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('delete-image-btn').setAttribute('data-id', id);
+            document.getElementById('image-modal').classList.add('active');
+        }
+        
+        // تأكيد حذف صورة
+        function confirmDeleteImage(id) {
+            if (confirm('هل أنت متأكد من أنك تريد حذف هذه الصورة؟')) {
+                deleteImage(id);
+            }
+        }
+        
+        // حذف صورة
+        function deleteImage() {
+            const id = document.getElementById('delete-image-btn').getAttribute('data-id');
+            
+            images = images.filter(img => img.id != id);
+            localStorage.setItem('dentalImages', JSON.stringify(images));
+            
+            document.getElementById('image-modal').classList.remove('active');
+            loadGallery();
+            updateStats();
+            showAlert('تم حذف الصورة بنجاح', 'success');
+        }
+        
+        // وظائف مساعدة
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-EG');
+        }
+        
+        function getAppointmentStatusBadge(status) {
+            switch(status) {
+                case 'مؤكد': return 'badge-success';
+                case 'ملغى': return 'badge-danger';
+                case 'مكتمل': return 'badge-success';
+                case 'متأخر': return 'badge-warning';
+                default: return 'badge-success';
+            }
+        }
+        
+        function getAppointmentStatusText(status) {
+            switch(status) {
+                case 'مؤكد': return 'مؤكد';
+                case 'ملغى': return 'ملغى';
+                case 'مكتمل': return 'مكتمل';
+                case 'متأخر': return 'متأخر';
+                default: return 'مؤكد';
+            }
+        }
+        
+        function showAlert(message, type) {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            
+            document.querySelector('.content').insertBefore(alert, document.querySelector('.content').firstChild);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
